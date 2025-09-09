@@ -1,0 +1,67 @@
+<mat-toolbar class="header-style">
+    <p>
+        <img src="./opl-logo-alt.png" class="opl-logo" />
+        OPL
+    </p>
+    <span class="header-spacer"></span>
+    <mat-nav-list class="display-inline">
+        <mat-list-item routerLink="/">
+            <p>Home</p>
+        </mat-list-item>
+        <mat-list-item>
+            <p [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger">Teams</p>
+            <mat-menu #menu="matMenu" xPosition="before">
+                <mat-nav-list class="display-inline">
+                    <mat-list-item class="ACT" routerLink="teams/1">
+                        <p>
+                            <img src="./ACT.png" class="team-logo" />
+                            ACT Meteors
+                        </p>
+                    </mat-list-item>
+                    <mat-list-item class="AI" routerLink="teams/2">
+                        <p>
+                            <img src="./AI-alt.png" class="team-logo" />
+                            Akshay Illuminatis
+                        </p>
+                    </mat-list-item>
+                    <mat-list-item class="CC" routerLink="teams/3">
+                        <p>
+                            <img src="./CC.png" class="team-logo" />
+                            Chetan Centurians
+                        </p>
+                    </mat-list-item>
+                    <mat-list-item class="SS" routerLink="teams/4">
+                        <p>
+                            <img src="./SS.png" class="team-logo" />
+                            Saqlain Stallions
+                        </p>
+                    </mat-list-item>
+                    <mat-list-item class="VI" routerLink="teams/5">
+                        <p>
+                            <img src="./VI.png" class="team-logo" />
+                            Vrush Indians
+                        </p>
+                    </mat-list-item>
+                </mat-nav-list>
+            </mat-menu>
+        </mat-list-item>
+        <mat-list-item routerLink="/players">
+            <p>Players</p>
+        </mat-list-item>
+        <mat-list-item routerLink="/tournaments">
+            <p>Tournament</p>
+        </mat-list-item>
+        <mat-list-item routerLink="/draft/3">
+            <p>Draft</p>
+        </mat-list-item>
+    </mat-nav-list>
+    <span class="header-spacer"></span>
+    <mat-slide-toggle class="example-margin" (change)="onToggleChange($event)" [checked]="isDarkMode()">
+        @if (isDarkMode()) {
+        <mat-icon>dark_mode</mat-icon>
+        }
+        @else {
+        <mat-icon>light_mode</mat-icon>
+        }
+    </mat-slide-toggle>
+</mat-toolbar>

@@ -1,0 +1,14 @@
+main {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: inherit;
+    position: relative;
+
+    .content {
+        width: 100%;
+        padding: 1rem 2rem;
+        margin-bottom: 1rem;
+    }
+}

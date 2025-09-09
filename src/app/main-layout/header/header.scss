@@ -1,0 +1,45 @@
+.header-spacer {
+  flex: 1 1 auto;
+}
+
+.header-style {
+    border-bottom: 2px solid var(--mat-sys-on-surface);
+    min-height: 80px;
+}
+
+.mat-mdc-nav-list .mat-mdc-list-item {
+    display: table-cell;
+    border-radius: 0;
+}
+
+.opl-logo {
+    height: 64px;
+    width: 64px;
+    vertical-align: middle;
+}
+
+.team-logo {
+    height: 64px;
+    width: 64px;
+    vertical-align: middle;
+}
+
+.ACT {
+    background-color: rebeccapurple;
+}
+.AI {
+    background-color: gold;
+
+    p {
+        color: black;
+    }
+}
+.CC {
+    background-color: darkred;
+}
+.SS {
+    background-color: orangered;
+}
+.VI {
+    background-color: royalblue;
+}
