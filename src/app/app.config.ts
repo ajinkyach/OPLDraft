@@ -17,7 +17,6 @@ export const APP_CONFIG: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([httpInterceptor])
-    ),
-    importProvidersFrom(InMemoryWebApiModule.forRoot(OPLInMemoryDbService, {delay: 200}))
+    )
   ]
 };

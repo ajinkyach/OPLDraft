@@ -24,17 +24,17 @@ import { FooterComponent } from './main-layout/footer/footer';
 })
 export class AppComponent {
 
-  teams: Signal<Team[]> = signal([]);
+  // teams: Signal<Team[]> = signal([]);
 
   constructor(private webApiService: WebApiService) {
     console.log("App constructor");
-    this.teams = this.webApiService.teams;
+    // this.teams = this.webApiService.teams;
   }
 
   ngOnInit(): void {
     console.log("App ngOnInit");
     // Fetch posts on component initialization
-    this.webApiService.getAllTeams();
+    // this.webApiService.getAllTeams();
   }
 
 }

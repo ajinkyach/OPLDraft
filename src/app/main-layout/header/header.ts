@@ -15,9 +15,22 @@ import { MaterialModule } from '../../material-module';
 export class HeaderComponent {
   isDarkMode = signal(false);
 
+  constructor() {
+    let value = localStorage.getItem("dark-mode");
+    if(value && value === "true")
+      this.isDarkMode.set(true);
+    else
+      this.isDarkMode.set(false);
+    this.setLightDarkMode();
+  }
+
   onToggleChange(event: MatSlideToggleChange): void {
     this.isDarkMode.set(event.checked);
     // Perform actions based on the new state (e.g., update a variable, call a service)
+    this.setLightDarkMode();
+  }
+
+  setLightDarkMode() {
     if (this.isDarkMode()) {
       document.body.classList.add('dark-mode');
       localStorage.setItem("dark-mode", 'true');
@@ -26,4 +39,5 @@ export class HeaderComponent {
       localStorage.setItem("dark-mode", 'false');
     }
   }
+
 }

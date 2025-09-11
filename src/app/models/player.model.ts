@@ -1,13 +1,13 @@
 export class Player {
 
-    Id!: number;
-    Name!: string;
-    CategoryID!: number;
-    SkillID!: number;
-    BatStyle!: string;
-    BowlStyle!: string;
-    CanKeep!: boolean;
-    IsActive!: boolean;
+    id!: number;
+    name!: string;
+    categoryID!: number;
+    skillID!: number;
+    batStyle!: string;
+    bowlStyle!: string;
+    canKeep!: boolean;
+    isActive!: boolean;
 
     constructor() {
 

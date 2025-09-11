@@ -1,0 +1,88 @@
+@if(showFilters) {
+<mat-grid-list cols="12">
+    <mat-grid-tile colspan="3" rowspan="1">
+        <mat-form-field>
+            <mat-label>Category</mat-label>
+            <mat-select [(ngModel)]="catFilterVal" name="categorySelect">
+                <mat-option value="1">MARQUEE</mat-option>
+                <mat-option value="2">ALL ROUNDERS</mat-option>
+                <mat-option value="3">BATTERS</mat-option>
+                <mat-option value="4">FAST BOWLERS</mat-option>
+                <mat-option value="5">WICKET KEEPERS</mat-option>
+                <mat-option value="6">SPIN BOWLERS</mat-option>
+                <mat-option value="7">ICONS</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </mat-grid-tile>
+    <mat-grid-tile colspan="3" rowspan="1">
+        <mat-form-field>
+            <mat-label>Skills</mat-label>
+            <mat-select [(ngModel)]="skillFilterVal" name="categorySelect">
+                <mat-option value="RHB">RHB - RIGHT HAND BATSMEN</mat-option>
+                <mat-option value="LHB">LHB - LEFT HAND BATSMEN</mat-option>
+                <mat-option value="RF">RF - RIGHT ARM FAST</mat-option>
+                <mat-option value="LF">LF - LEFT ARM FAST</mat-option>
+                <mat-option value="RFM">RFM - RIGHT ARM FAST MEDIUM</mat-option>
+                <mat-option value="LFM">LFM - LEFT ARM FAST MEDIUM</mat-option>
+                <mat-option value="RM">RM - RIGHT ARM MEDIUM</mat-option>
+                <mat-option value="LM">LM - RIGHT ARM MEDIUM</mat-option>
+                <mat-option value="OS">OS - OFF SPIN</mat-option>
+                <mat-option value="LS">LS - LEG SPIN</mat-option>
+                <mat-option value="SLA">SLA - SLOW LEFT ARM</mat-option>
+                <mat-option value="LSU">LSU - LEG SPIN UNORTHODOX</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </mat-grid-tile>
+    <mat-grid-tile colspan="3" rowspan="1">
+        <mat-form-field>
+            <mat-label>Sort</mat-label>
+            <mat-select [(ngModel)]="sortVal" name="categorySelect">
+                <mat-option value="1">Name</mat-option>
+                <mat-option value="2">Category</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </mat-grid-tile>
+    <mat-grid-tile colspan="3" rowspan="1">
+        <button matButton="filled" (click)="FilterPlayers()">Filter</button>
+        &nbsp;
+        <button matButton="tonal" (click)="ResetPlayers()">Reset</button>
+    </mat-grid-tile>
+</mat-grid-list>
+}
+
+<mat-grid-list cols="12">
+    <p>Players (Total - {{filteredPlayers().length}})</p>
+    @for (player of filteredPlayers(); track $index) {
+    <mat-grid-tile colspan="3" rowspan="1">
+        <mat-card class="player-card">
+            <mat-card-header>
+                <mat-card-title>
+                    <span class="player-name">{{player.name}}</span>
+                </mat-card-title>
+                <mat-card-subtitle>
+                    <span class="player-cat">{{getPlayerCategory(player.categoryID)}}</span>
+                </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <span>
+                    <span class="custom-badge">{{player.batStyle}}</span>
+                    &nbsp;
+                    @if(player.bowlStyle != "NA") {
+                    <span class="custom-badge">{{player.bowlStyle}}</span>
+                    &nbsp;
+                    }
+                    @if(player.canKeep) {
+                    <span class="custom-badge">WK</span>
+                    &nbsp;
+                    }
+                </span>
+                <img [src]="getPlayerCategoryIcon(player.skillID)" class="category-icon" />
+            </mat-card-content>
+        </mat-card>
+    </mat-grid-tile>
+    } @empty {
+    <mat-grid-tile colspan="12" rowspan="1">
+        <p>No players found.</p>
+    </mat-grid-tile>
+    }
+</mat-grid-list>

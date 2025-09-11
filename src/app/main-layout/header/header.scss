@@ -14,18 +14,21 @@
 
 .opl-logo {
     height: 64px;
-    width: 64px;
+    width: auto;
     vertical-align: middle;
 }
 
 .team-logo {
     height: 64px;
-    width: 64px;
+    width: auto;
     vertical-align: middle;
 }
 
 .ACT {
-    background-color: rebeccapurple;
+    background-color: firebrick;
+    p {
+        color: white;
+    }
 }
 .AI {
     background-color: gold;
@@ -35,11 +38,20 @@
     }
 }
 .CC {
-    background-color: darkred;
+    background-color: deeppink;
+    p {
+        color: white;
+    }
 }
 .SS {
     background-color: orangered;
+    p {
+        color: white;
+    }
 }
 .VI {
     background-color: royalblue;
+    p {
+        color: white;
+    }
 }

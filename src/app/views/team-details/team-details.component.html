@@ -1,1 +1,39 @@
-<p>team-details works!</p>
+<mat-grid-list cols="12">
+    <p>Squad (Total - {{squad().length}})</p>
+    @for (player of squad(); track $index) {
+    <mat-grid-tile colspan="3" rowspan="1">
+        <mat-card class="player-card">
+            <mat-card-header>
+                <mat-card-title>
+                    <span class="player-name" [ngClass]="textTheme">{{player.playerName}}</span>
+                </mat-card-title>
+                <mat-card-subtitle>
+                    <span class="player-cat">{{player.category}}</span>
+                </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <span>
+                    <span class="custom-badge">{{player.batStyle}}</span>
+                    &nbsp;
+                    @if(player.bowlStyle != "NA") {
+                        <span class="custom-badge">{{player.bowlStyle}}</span>
+                        &nbsp;
+                    }
+                    @if(player.canKeep) {
+                        <span class="custom-badge">WK</span>
+                        &nbsp;
+                    }
+                    @if(teamSquad().captainID == player.playerID) {
+                        <span class="custom-captain-badge">Captain</span>
+                    }
+                </span>
+                <img [src]="getPlayerCategoryIcon(player.skillID)" class="category-icon" />
+            </mat-card-content>
+        </mat-card>
+    </mat-grid-tile>
+    } @empty {
+    <mat-grid-tile colspan="12" rowspan="1">
+        <p>No players found.</p>
+    </mat-grid-tile>
+    }
+</mat-grid-list>

@@ -1,11 +1,11 @@
 export class Team {
 
-    Id!: number;
-    Name!: string;
-    FullName!: string;
-    Owner!: string;
-    CaptainID!: number;
-    IsActive!: boolean;
+    id!: number;
+    name!: string;
+    fullName!: string;
+    owner!: string;
+    captainID!: number;
+    isActive!: boolean;
 
     constructor() {
 
