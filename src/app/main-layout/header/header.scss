@@ -12,6 +12,13 @@
     border-radius: 0;
 }
 
+.team-menu {
+    .mat-mdc-list-item {
+        display: table;
+        border-radius: 0;
+    }
+}
+
 .opl-logo {
     height: 64px;
     width: auto;

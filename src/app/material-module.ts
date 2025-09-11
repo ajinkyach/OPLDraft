@@ -15,6 +15,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatTableModule } from '@angular/material/table';
+import { MatStepperModule } from '@angular/material/stepper';
 
 @NgModule({
   declarations: [],
@@ -22,13 +25,13 @@ import { MatSelectModule } from '@angular/material/select';
     CommonModule, FormsModule,
     MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, MatExpansionModule,
     MatSlideToggleModule, MatListModule, MatGridListModule, MatCardModule, MatChipsModule,
-    MatFormFieldModule, MatSelectModule
+    MatFormFieldModule, MatSelectModule, MatCheckboxModule, MatTableModule, MatStepperModule
   ],
   exports: [
     CommonModule, FormsModule,
     MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, MatExpansionModule,
     MatSlideToggleModule, MatListModule, MatGridListModule, MatCardModule, MatChipsModule,
-    MatFormFieldModule, MatSelectModule
+    MatFormFieldModule, MatSelectModule, MatCheckboxModule, MatTableModule, MatStepperModule
   ]
 })
 export class MaterialModule { }

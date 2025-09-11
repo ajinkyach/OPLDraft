@@ -1,7 +1,37 @@
 <mat-grid-list cols="12">
-    <p>Squad (Total - {{squad().length}})</p>
+    <mat-grid-tile colspan="3" rowspan="2">
+        <img [src]="getTeamLogo(teamSquad().name)" class="team-logo" />
+    </mat-grid-tile>
+    <mat-grid-tile class="team-info" colspan="9" rowspan="2">
+        <mat-card class="team-card">
+            <mat-card-header>
+                <mat-card-title>
+                    <span class="team-name" [ngClass]="textTheme">{{teamSquad().fullName}}</span>
+                </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <p></p>
+                @for (winner of teamSquad().winnings; track $index) {
+                <img src="./gold.png" class="category-icon" /> -
+                <span class="custom-badge">{{winner.name}} - {{winner.year}}</span> &nbsp;
+                }
+                <p></p>
+                @for (runner of teamSquad().runnerUps; track $index) {
+                <img src="./silver.png" class="category-icon" /> -
+                <span class="custom-badge">{{runner.name}} - {{runner.year}}</span> &nbsp;
+                }
+            </mat-card-content>
+        </mat-card>
+    </mat-grid-tile>
+</mat-grid-list>
+
+<mat-grid-list cols="12" [rowHeight]="calcRowHeight()">
+    <div class="justify-between">
+        <p>Squad (Total - {{squad().length}})</p>
+        <mat-checkbox class="example-margin" [checked]="showDetails()" (change)="updateShowDetails($event.checked)">Show more details</mat-checkbox>
+    </div>
     @for (player of squad(); track $index) {
-    <mat-grid-tile colspan="3" rowspan="1">
+    <mat-grid-tile class="playerGrid" colspan="3">
         <mat-card class="player-card">
             <mat-card-header>
                 <mat-card-title>
@@ -12,22 +42,46 @@
                 </mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-                <span>
-                    <span class="custom-badge">{{player.batStyle}}</span>
-                    &nbsp;
-                    @if(player.bowlStyle != "NA") {
+                <div class="content-row">
+                    <span>
+                        <span class="custom-badge">{{player.batStyle}}</span>
+                        @if(player.bowlStyle != "NA") {
                         <span class="custom-badge">{{player.bowlStyle}}</span>
-                        &nbsp;
-                    }
-                    @if(player.canKeep) {
+                        }
+                        @if(player.canKeep) {
                         <span class="custom-badge">WK</span>
-                        &nbsp;
-                    }
-                    @if(teamSquad().captainID == player.playerID) {
+                        }
+                        <span class="custom-badge">{{player.rating}}</span>
+                        @if(teamSquad().captainID == player.playerID) {
                         <span class="custom-captain-badge">Captain</span>
+                        }
+                    </span>
+                    <img [src]="getPlayerCategoryIcon(player.skillID)" class="category-icon" />
+                </div>
+                @if(showDetails()) {
+                <mat-divider></mat-divider>
+                <div class="content-row">
+                    @if(teamSquad().captainID == player.playerID) {
+                    <img src="./rupee.png" class="category-icon" />
+                    <span class=""> Owner</span>
                     }
-                </span>
-                <img [src]="getPlayerCategoryIcon(player.skillID)" class="category-icon" />
+                    @else {
+                    <span>
+                        @if(!player.isDraftPick && player.auctionedPrice != 0) {
+                        <img src="./rupee.png" class="category-icon" />
+                        <span> {{player.auctionedPrice}}</span>
+                        }
+                    </span>
+                    <span>
+                        @if(player.isTraded) {
+                        <img src="./trade.png" class="category-icon" />
+                        <span> {{player.tradedWithName}}</span>
+                        }
+                    </span>
+                    }
+                </div>
+                }
+
             </mat-card-content>
         </mat-card>
     </mat-grid-tile>

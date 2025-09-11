@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 
+import { MaterialModule } from '../../material-module';
+import { PlayersComponent } from '../players/players.component';
+
 @Component({
   selector: 'draft',
-  imports: [],
+  imports: [MaterialModule],
   templateUrl: './draft.component.html',
   styleUrl: './draft.component.scss'
 })

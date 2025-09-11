@@ -4,6 +4,7 @@ import { catchError, Observable, of } from 'rxjs';
 import { Team } from '../models/team.model';
 import { Player } from '../models/player.model';
 import { TeamSquad } from '../models/team-squad.model';
+import { Tournament } from '../models/tournament.models';
 
 @Injectable({
     providedIn: 'root'
@@ -14,6 +15,7 @@ export class WebApiService {
     teams: WritableSignal<Team[]> = signal([]);
     players: WritableSignal<Player[]> = signal([]);
     teamSquad: WritableSignal<TeamSquad> = signal(new TeamSquad());
+    tournaments: WritableSignal<Tournament[]> = signal([]);
 
     constructor(private _http: HttpClient) { }
     
@@ -62,6 +64,22 @@ export class WebApiService {
             .subscribe(teamSquad => {
                     // Set the signal's value when data is received
                     this.teamSquad.set(teamSquad);
+                });
+    }
+
+    getTournaments(): void {
+         this._http.get<any>("api/tournaments")
+            .pipe(
+                    // Catch errors and return an empty array if the call fails
+                    catchError(error => {
+                        console.error('Error fetching tournaments:', error);
+                        this.tournaments.set([]);
+                        return of([]);
+                    })
+                )
+            .subscribe(tournaments => {
+                    // Set the signal's value when data is received
+                    this.tournaments.set(tournaments);
                 });
     }
 } 

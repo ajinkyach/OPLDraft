@@ -1,5 +1,5 @@
-.mat-grid-tile {
-    border: 1px solid gray;
+.playerGrid {
+    border: 0px solid gray;
 }
 
 .custom-badge {
@@ -8,6 +8,7 @@
     font-weight: bold;
     color: var(--mat-sys-surface);
     background-color: var(--mat-sys-on-surface);
+    margin-right: 10px;
 }
 
 .category-icon {
@@ -17,19 +18,21 @@
 
 .player-name {
     font-variant: small-caps;
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: var(--mat-sys-primary);
     font-weight: bold;
 }
 
 .player-cat {
     font-variant: all-small-caps;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
 }
 
 .player-card {
+    box-shadow: none;
     border-radius: 0; 
     width: 100%;
+    // background-color: var(--mat-sys-surface);
 
     .mat-mdc-card-subtitle { 
         margin-bottom: 5px; 
@@ -39,5 +42,9 @@
         display: flex;
         justify-content: space-between;
     }
+}
+
+.full-width {
+    width: 100%;
 }
 

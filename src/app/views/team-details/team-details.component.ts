@@ -1,4 +1,4 @@
-import { Component, computed, signal, Signal } from '@angular/core';
+import { Component, computed, signal, Signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 
@@ -6,7 +6,6 @@ import { TeamSquad } from '../../models/team-squad.model';
 import { WebApiService } from '../../services/web-api.service';
 import { MaterialModule } from '../../material-module';
 import { Squad } from '../../models/squad.model';
-import { Categories } from '../../enums/categories.enum';
 
 @Component({
   selector: 'team-details',
@@ -22,12 +21,26 @@ export class TeamDetailsComponent {
   teamSquad: Signal<TeamSquad> = signal(new TeamSquad());
   squad: Signal<Squad[]> = computed(() => {
     if (this.teamSquad() !== undefined) {
-      return this.teamSquad().squad.sort((a, b) => a.playerName.localeCompare(b.playerName));
+      return this.teamSquad().squad?.sort((a, b) => a.playerName.localeCompare(b.playerName));
     }
     else {
       return [];
     }
 
+  });
+
+  showDetails: WritableSignal<boolean> = signal(false);
+  // rowSpan: Signal<number> = computed(() => {
+  //   if(this.showDetails())
+  //     return 2;
+  //   else 
+  //     return 1;
+  // });
+  calcRowHeight: Signal<string> = computed(() => {
+    if(this.showDetails())
+      return "2:3";
+    else 
+      return "1:1";
   });
 
   constructor(private webApiService: WebApiService, private route: ActivatedRoute) {
@@ -60,6 +73,14 @@ export class TeamDetailsComponent {
     });
   }
 
+  getTeamLogo(name: string): string {
+    if(name) {
+      let url = "./" + name + ".png";
+      return url;
+    }
+    else return "";
+  }
+
   getPlayerCategoryIcon(skillID: number): string {
     let url = "";
     switch (skillID) {
@@ -80,6 +101,10 @@ export class TeamDetailsComponent {
         break;
     }
     return url;
+  }
+
+  updateShowDetails(checked: boolean) {
+    this.showDetails.set(checked);
   }
 
 }

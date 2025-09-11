@@ -3,6 +3,7 @@ import { Component, computed, input, Input, InputSignal, signal, Signal, Writabl
 import { MaterialModule } from '../../material-module';
 import { Player } from '../../models/player.model';
 import { Categories } from '../../enums/categories.enum';
+import { Ratings } from '../../enums/ratings.enum';
 
 @Component({
   selector: 'players-list-template',
@@ -58,6 +59,11 @@ export class PlayersListComponentDirective {
 
   getPlayerCategory(categoryID: number): string {
     return Categories[categoryID];
+  }
+
+  getPlayerRating(categoryID: number): number {
+    var catText = this.getPlayerCategory(categoryID);
+    return Ratings[catText as keyof typeof Ratings];
   }
 
   getPlayerCategoryIcon(skillID: number): string {

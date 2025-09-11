@@ -1,0 +1,16 @@
+.live-badge {
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: darkgreen;
+}
+
+.completed-badge {
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--mat-sys-surface);
+    background-color: var(--mat-sys-on-surface);
+    margin-right: 10px;
+}

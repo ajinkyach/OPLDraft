@@ -1,1 +1,27 @@
-<p>draft works!</p>
+<mat-grid-list cols="12">
+    <mat-grid-tile class="" colspan="12" rowspan="5">
+        <mat-stepper orientation="vertical" linear="false" #stepper>
+            <mat-step>
+                <p>Step 1</p>
+                <mat-list>
+                    <mat-list-item>Ajinkya Chinta</mat-list-item>
+                    <mat-list-item>Akshay Lokhande</mat-list-item>
+                    <mat-list-item>Chetan Chauhan</mat-list-item>
+                    <mat-list-item>Saqlain Shaikh</mat-list-item>
+                    <mat-list-item>Vrushank Kamble</mat-list-item>
+                </mat-list>
+            </mat-step>
+            <mat-step>
+                <p>Step 2</p>
+            </mat-step>
+            <mat-step>
+                <ng-template matStepLabel>Done</ng-template>
+                <p>You are now done.</p>
+                <div>
+                    <button matButton matStepperPrevious>Back</button>
+                    <button matButton (click)="stepper.reset()">Reset</button>
+                </div>
+            </mat-step>
+        </mat-stepper>
+    </mat-grid-tile>
+</mat-grid-list>

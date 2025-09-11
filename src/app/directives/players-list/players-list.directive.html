@@ -1,7 +1,7 @@
-@if(showFilters) {
+@if(showFilters()) {
 <mat-grid-list cols="12">
     <mat-grid-tile colspan="3" rowspan="1">
-        <mat-form-field>
+        <mat-form-field class="full-width">
             <mat-label>Category</mat-label>
             <mat-select [(ngModel)]="catFilterVal" name="categorySelect">
                 <mat-option value="1">MARQUEE</mat-option>
@@ -15,7 +15,7 @@
         </mat-form-field>
     </mat-grid-tile>
     <mat-grid-tile colspan="3" rowspan="1">
-        <mat-form-field>
+        <mat-form-field class="full-width">
             <mat-label>Skills</mat-label>
             <mat-select [(ngModel)]="skillFilterVal" name="categorySelect">
                 <mat-option value="RHB">RHB - RIGHT HAND BATSMEN</mat-option>
@@ -34,7 +34,7 @@
         </mat-form-field>
     </mat-grid-tile>
     <mat-grid-tile colspan="3" rowspan="1">
-        <mat-form-field>
+        <mat-form-field class="full-width">
             <mat-label>Sort</mat-label>
             <mat-select [(ngModel)]="sortVal" name="categorySelect">
                 <mat-option value="1">Name</mat-option>
@@ -53,7 +53,7 @@
 <mat-grid-list cols="12">
     <p>Players (Total - {{filteredPlayers().length}})</p>
     @for (player of filteredPlayers(); track $index) {
-    <mat-grid-tile colspan="3" rowspan="1">
+    <mat-grid-tile class="playerGrid" colspan="3" rowspan="1">
         <mat-card class="player-card">
             <mat-card-header>
                 <mat-card-title>
@@ -66,15 +66,13 @@
             <mat-card-content>
                 <span>
                     <span class="custom-badge">{{player.batStyle}}</span>
-                    &nbsp;
                     @if(player.bowlStyle != "NA") {
                     <span class="custom-badge">{{player.bowlStyle}}</span>
-                    &nbsp;
                     }
                     @if(player.canKeep) {
                     <span class="custom-badge">WK</span>
-                    &nbsp;
                     }
+                    <span class="custom-badge">{{getPlayerRating(player.categoryID)}}</span>
                 </span>
                 <img [src]="getPlayerCategoryIcon(player.skillID)" class="category-icon" />
             </mat-card-content>

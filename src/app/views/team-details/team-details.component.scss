@@ -1,5 +1,5 @@
-.mat-grid-tile {
-    border: 1px solid gray;
+.playerGrid {
+    border: 0px solid gray;
 }
 
 .custom-badge {
@@ -8,6 +8,7 @@
     font-weight: bold;
     color: var(--mat-sys-surface);
     background-color: var(--mat-sys-on-surface);
+    margin-right: 10px;
 }
 
 .custom-captain-badge {
@@ -26,7 +27,7 @@
 
 .player-name {
     font-variant: small-caps;
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: var(--mat-sys-primary);
     font-weight: bold;
 }
@@ -53,20 +54,79 @@
 
 .player-cat {
     font-variant: all-small-caps;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
 }
 
 .player-card {
+    box-shadow: none;
     border-radius: 0; 
     width: 100%;
+    // background-color: var(--mat-sys-surface);
 
     .mat-mdc-card-subtitle { 
         margin-bottom: 5px; 
     }
 
-    .mat-mdc-card-content { 
+    .mat-divider {
+        margin: 15px 0px;
+    }
+    .mat-mdc-card-content .content-row { 
         display: flex;
         justify-content: space-between;
     }
 }
 
+.team-logo {
+    height: 100%;
+    width: auto;
+}
+
+.team-card {
+
+    box-shadow: none;
+    // height: 100%;
+    border-radius: 0; 
+    width: 100%;
+    background-color: var(--mat-sys-surface);
+
+    .mat-mdc-card-subtitle { 
+        margin-bottom: 5px; 
+    }
+
+    // .mat-mdc-card-content { 
+    //     display: flex;
+    //     justify-content: space-between;
+    // }
+}
+
+.team-name {
+    font-variant: small-caps;
+    font-size: 2.5rem;
+    color: var(--mat-sys-primary);
+    font-weight: bold;
+}
+
+.team-name.teamOne {
+    color: firebrick;
+}
+
+.team-name.teamTwo {
+    color: gold;
+}
+
+.team-name.teamThree {
+    color: deeppink;
+}
+
+.team-name.teamFour {
+    color: orangered;
+}
+
+.team-name.teamFive {
+    color: royalblue;
+}
+
+.justify-between { 
+    display: flex;
+    justify-content: space-between;
+}

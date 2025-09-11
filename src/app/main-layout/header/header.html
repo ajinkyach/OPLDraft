@@ -8,13 +8,13 @@
         <mat-list-item routerLink="/">
             <p>Home</p>
         </mat-list-item>
-        <mat-list-item>
-            <p [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger">Teams</p>
-            <mat-menu #menu="matMenu" xPosition="before">
-                <mat-nav-list class="display-inline">
+        <mat-list-item [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger">
+            <p>Teams</p>
+            <mat-menu #menu="matMenu" xPosition="after">
+                <mat-nav-list class="display-inline team-menu">
                     <mat-list-item class="ACT" routerLink="teams/1">
                         <p>
-                            <img src="./ACT.png" class="team-logo" />
+                            <img src="./AR.png" class="team-logo" />
                             Ajinkya Renegades
                         </p>
                     </mat-list-item>

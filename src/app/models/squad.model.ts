@@ -1,6 +1,6 @@
 export class Squad {
 
-    auctionPickId!: number;
+    auctionPickID!: number;
     playerID!: number;
     teamID!: number;
     tournamentID!: number;
