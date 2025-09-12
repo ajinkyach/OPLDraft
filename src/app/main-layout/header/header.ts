@@ -1,10 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, input, InputSignal, Signal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 
 import { MaterialModule } from '../../material-module';
+import { Team } from '../../models/team.model';
+import { WebApiService } from '../../services/web-api.service';
 
 @Component({
   selector: 'header',
@@ -15,7 +17,9 @@ import { MaterialModule } from '../../material-module';
 export class HeaderComponent {
   isDarkMode = signal(false);
 
-  constructor() {
+  teams: InputSignal<Team[]> = input<Team[]>([]);
+
+  constructor(private webApiService: WebApiService) {
     let value = localStorage.getItem("dark-mode");
     if(value && value === "true")
       this.isDarkMode.set(true);
@@ -38,6 +42,14 @@ export class HeaderComponent {
       document.body.classList.remove('dark-mode');
       localStorage.setItem("dark-mode", 'false');
     }
+  }
+
+  getTeamLogo(name: string): string {
+    if(name) {
+      let url = "./" + name + ".png";
+      return url;
+    }
+    else return "";
   }
 
 }

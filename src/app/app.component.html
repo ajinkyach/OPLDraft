@@ -1,14 +1,7 @@
-<header></header>
+<header [teams]="teams()"></header>
 <main class="main">
   <div class="content">
     <router-outlet></router-outlet>
   </div>
 </main>
 <footer></footer>
-
-<!-- <p>Teams</p>
-@for (team of teams(); track $index) {
-<div>{{ team.Name }}</div>
-} @empty {
-<div>No items found.</div>
-} -->

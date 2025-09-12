@@ -20,7 +20,7 @@ export class WebApiService {
     constructor(private _http: HttpClient) { }
     
     getAllTeams(): void {
-         this._http.get<any[]>("api/Teams")
+         this._http.get<any[]>("api/teams")
             .pipe(
                     // Catch errors and return an empty array if the call fails
                     catchError(error => {
@@ -36,7 +36,7 @@ export class WebApiService {
     }
 
     getAllPlayers(): void {
-         this._http.get<any[]>("api/Players")
+         this._http.get<any[]>("api/players")
             .pipe(
                     // Catch errors and return an empty array if the call fails
                     catchError(error => {

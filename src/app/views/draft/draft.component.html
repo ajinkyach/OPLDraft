@@ -1,27 +1,21 @@
-<mat-grid-list cols="12">
-    <mat-grid-tile class="" colspan="12" rowspan="5">
-        <mat-stepper orientation="vertical" linear="false" #stepper>
-            <mat-step>
-                <p>Step 1</p>
-                <mat-list>
-                    <mat-list-item>Ajinkya Chinta</mat-list-item>
-                    <mat-list-item>Akshay Lokhande</mat-list-item>
-                    <mat-list-item>Chetan Chauhan</mat-list-item>
-                    <mat-list-item>Saqlain Shaikh</mat-list-item>
-                    <mat-list-item>Vrushank Kamble</mat-list-item>
-                </mat-list>
-            </mat-step>
-            <mat-step>
-                <p>Step 2</p>
-            </mat-step>
-            <mat-step>
-                <ng-template matStepLabel>Done</ng-template>
-                <p>You are now done.</p>
-                <div>
-                    <button matButton matStepperPrevious>Back</button>
-                    <button matButton (click)="stepper.reset()">Reset</button>
-                </div>
-            </mat-step>
-        </mat-stepper>
-    </mat-grid-tile>
-</mat-grid-list>
+<mat-stepper linear="false" #stepper>
+    @for (set of sets; track $index) {
+    <mat-step>
+        <ng-template matStepLabel>{{set.name}}</ng-template>
+        <mat-grid-list cols="10" rowHeight="3:2">
+            @for (dft of set.draft; track $index) {
+            <mat-grid-tile class="draft-grid" colspan="2" rowspan="1">
+                <mat-card class="draft-pick-card" [ngClass]="dft.teamName">
+                    <mat-card-content>
+                        <p class="draft-pick-name">Pick Number - {{dft.pickNumber}}</p>
+                        <p class="draft-pick-name">{{dft.teamName}}</p>
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+            }
+        </mat-grid-list>
+    </mat-step>
+    }
+</mat-stepper>
+
+<players></players>

@@ -12,36 +12,14 @@
             <p>Teams</p>
             <mat-menu #menu="matMenu" xPosition="after">
                 <mat-nav-list class="display-inline team-menu">
-                    <mat-list-item class="ACT" routerLink="teams/1">
+                    @for (team of teams(); track $index) {
+                    <mat-list-item [ngClass]="team.name" [routerLink]="'teams/' + team.id">
                         <p>
-                            <img src="./AR.png" class="team-logo" />
-                            Ajinkya Renegades
+                            <img [src]="getTeamLogo(team.name)" class="team-logo" />
+                            {{team.fullName}}
                         </p>
                     </mat-list-item>
-                    <mat-list-item class="AI" routerLink="teams/2">
-                        <p>
-                            <img src="./AI.png" class="team-logo" />
-                            Akshay Illuminatis
-                        </p>
-                    </mat-list-item>
-                    <mat-list-item class="CC" routerLink="teams/3">
-                        <p>
-                            <img src="./CC.png" class="team-logo" />
-                            Chetan Centurians
-                        </p>
-                    </mat-list-item>
-                    <mat-list-item class="SS" routerLink="teams/4">
-                        <p>
-                            <img src="./SS.png" class="team-logo" />
-                            Saqlain Stallions
-                        </p>
-                    </mat-list-item>
-                    <mat-list-item class="VI" routerLink="teams/5">
-                        <p>
-                            <img src="./VI.png" class="team-logo" />
-                            Vrush Indians
-                        </p>
-                    </mat-list-item>
+                    }
                 </mat-nav-list>
             </mat-menu>
         </mat-list-item>
