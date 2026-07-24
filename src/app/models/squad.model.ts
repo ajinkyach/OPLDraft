@@ -1,11 +1,12 @@
 export class Squad {
 
     auctionPickID!: number;
-    playerID!: number;
     teamID!: number;
     tournamentID!: number;
+    playerID!: number;
     playerName!: string;
     skillID!: number;
+    categoryID!: number;
     category!: string;
     rating!: number;
     batStyle!: string;
@@ -18,7 +19,10 @@ export class Squad {
     roundNumber!: number;
     isTraded!: boolean;
     tradedWithName?: string;
-    isActive!: boolean;
+    isOrangeCap!: boolean;
+    isPurpleCap!: boolean;
+    isPlayerOfTheSeries!: boolean;
+
 
     constructor() {
 

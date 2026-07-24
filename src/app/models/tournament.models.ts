@@ -1,6 +1,6 @@
 export class Tournament {
 
-    id!: number;
+    tournamentID!: number;
     name!: string;
     year!: number;
     teamsCount!: number;
@@ -8,8 +8,9 @@ export class Tournament {
     rounds!: number;
     winningTeamID?: number;
     runnersUpID?: number;
-    rinningTeamName?: string;
-    runnersUpName?: string;
+    orangeCap?: number;
+    purpleCap?: number;
+    playerOfTheSeriesID?: number;
     isActive!: boolean;
 
     constructor() {

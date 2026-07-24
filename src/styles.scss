@@ -13,7 +13,7 @@ html {
       tertiary: mat.$orange-palette,
     ),
     typography: monospace,
-    density: 0,
+    density: -1,
   ));
 }
 
@@ -28,7 +28,7 @@ body {
   // variables at https://material.angular.dev/guide/system-variables
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  font: var(--mat-sys-body-small);
 
   // Reset the user agent margin.
   margin: 0;
@@ -51,15 +51,19 @@ footer {
   margin-top: auto; /* Pushes footer to the bottom */
 }
 
-
 .mat-mdc-menu-panel{
     max-width: fit-content !important;
     padding-right: 10px;
     padding-left: 10px;
 }
 
-$ajinkya-theme: #b22222;
-$akshay-theme: #ffd700;
-$chetan-theme: #ff1493;
-$saqlain-theme: #ff4500;
-$vrushank-theme: #4169e1;
+.mat-mdc-form-field.no-subscript {
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none; /* Collapses the container entirely */
+  }
+}
+
+.mat-mdc-form-field-bottom-align::before {
+  content: none !important;
+}
+

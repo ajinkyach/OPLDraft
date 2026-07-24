@@ -1,6 +1,6 @@
 export class Team {
 
-    id!: number;
+    teamID!: number;
     name!: string;
     fullName!: string;
     owner!: string;

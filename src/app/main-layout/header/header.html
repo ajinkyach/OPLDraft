@@ -13,7 +13,7 @@
             <mat-menu #menu="matMenu" xPosition="after">
                 <mat-nav-list class="display-inline team-menu">
                     @for (team of teams(); track $index) {
-                    <mat-list-item [ngClass]="team.name" [routerLink]="'teams/' + team.id">
+                    <mat-list-item [ngClass]="team.name" [routerLink]="'teams/' + team.teamID">
                         <p>
                             <img [src]="getTeamLogo(team.name)" class="team-logo" />
                             {{team.fullName}}

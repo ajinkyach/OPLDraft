@@ -1,3 +1,5 @@
+@use '../../../variables' as theme;
+
 .draft-grid {
     border: 0px solid gray;
 }
@@ -9,12 +11,16 @@
     // background-color: var(--mat-sys-surface);
 }
 
-.draft-pick-card.AR {
-    background-color: firebrick;
+.draft-pick-card.ACT {
+    background-color: theme.$ajinkya-theme;
+
+    .draft-pick-name {
+        color: black
+    }
 }
 
 .draft-pick-card.AI {
-    background-color: gold;
+    background-color: theme.$akshay-theme;
 
     .draft-pick-name {
         color: black
@@ -22,15 +28,15 @@
 }
 
 .draft-pick-card.CC {
-    background-color: deeppink;
+    background-color: theme.$chetan-theme;
 }
 
 .draft-pick-card.SS {
-    background-color: orangered;
+    background-color: theme.$saqlain-theme;
 }
 
 .draft-pick-card.VI {
-    background-color: royalblue;
+    background-color: theme.$vrushank-theme;
 }
 
 .draft-pick-name {

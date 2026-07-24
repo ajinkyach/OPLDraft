@@ -1,3 +1,5 @@
+@use '../../../variables' as theme;
+
 .playerGrid {
     border: 0px solid gray;
 }
@@ -20,41 +22,41 @@
 }
 
 .category-icon {
-    height: 25px;
+    height: 1rem;
     width: auto;
     vertical-align: middle;
 }
 
 .player-name {
     font-variant: small-caps;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: var(--mat-sys-primary);
     font-weight: bold;
 }
 
 .player-name.teamOne {
-    color: firebrick;
+    color: theme.$ajinkya-theme;
 }
 
 .player-name.teamTwo {
-    color: gold;
+    color: theme.$akshay-theme;
 }
 
 .player-name.teamThree {
-    color: deeppink;
+    color: theme.$chetan-theme;
 }
 
 .player-name.teamFour {
-    color: orangered;
+    color: theme.$saqlain-theme;
 }
 
 .player-name.teamFive {
-    color: royalblue;
+    color: theme.$vrushank-theme;
 }
 
 .player-cat {
     font-variant: all-small-caps;
-    font-size: 1.25rem;
+    font-size: 1rem;
 }
 
 .player-card {
@@ -101,29 +103,29 @@
 
 .team-name {
     font-variant: small-caps;
-    font-size: 2.5rem;
+    font-size: 2rem;
     color: var(--mat-sys-primary);
     font-weight: bold;
 }
 
 .team-name.teamOne {
-    color: firebrick;
+    color: theme.$ajinkya-theme;
 }
 
 .team-name.teamTwo {
-    color: gold;
+    color: theme.$akshay-theme;
 }
 
 .team-name.teamThree {
-    color: deeppink;
+    color: theme.$chetan-theme;
 }
 
 .team-name.teamFour {
-    color: orangered;
+    color: theme.$saqlain-theme;
 }
 
 .team-name.teamFive {
-    color: royalblue;
+    color: theme.$vrushank-theme;
 }
 
 .justify-between { 

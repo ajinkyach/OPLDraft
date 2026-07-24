@@ -2,8 +2,7 @@ import { Component, computed, input, Input, InputSignal, signal, Signal, Writabl
 
 import { MaterialModule } from '../../material-module';
 import { Player } from '../../models/player.model';
-import { Categories } from '../../enums/categories.enum';
-import { Ratings } from '../../enums/ratings.enum';
+import { Categories, CategoriesMap } from '../../enums/categories.enum';
 
 @Component({
   selector: 'players-list-template',
@@ -14,13 +13,10 @@ import { Ratings } from '../../enums/ratings.enum';
 
 export class PlayersListComponentDirective {
 
-  // players: Signal<Player[]> = signal([]);
-  // @Input() players: Player[] = [];
-  // @Input() showFilters: boolean = false;
-
   catFilterVal: number = 0;
   skillFilterVal: string = "";
   sortVal: number = 0;
+  searchVal: string = "";
 
   players: InputSignal<Player[]> = input<Player[]>([]);
   showFilters: InputSignal<boolean> = input<boolean>(false);
@@ -28,6 +24,9 @@ export class PlayersListComponentDirective {
   categoryFilterValue: WritableSignal<number> = signal(0);
   skillFilterValue: WritableSignal<string> = signal("");
   sortValue: WritableSignal<number> = signal(0);
+  searchValue: WritableSignal<string> = signal("");
+
+
   filteredPlayers: Signal<Player[]> = computed(() => {
     let playerset: Player[] = [...this.players()];
     if(this.categoryFilterValue() > 0 && this.categoryFilterValue() < 8) {
@@ -43,27 +42,27 @@ export class PlayersListComponentDirective {
     if(this.sortValue() == 2) {
       playerset = playerset.sort((a, b) => a.categoryID - b.categoryID)
     }
+    if(this.searchValue() != "") {
+      playerset = playerset.filter(p => p.name.toLowerCase().includes(this.searchValue().toLowerCase()));
+    }
     return playerset;
   });
 
 
   constructor() {
     console.log("Players list directive constructor");
-    // this.players = this.webApiService.players;
   }
 
   ngOnInit() {
     console.log("Players list directive ngOnInit");
-    // this.webApiService.getAllPlayers();
   }
 
   getPlayerCategory(categoryID: number): string {
-    return Categories[categoryID];
+    return CategoriesMap[categoryID as Categories].name;
   }
 
   getPlayerRating(categoryID: number): number {
-    var catText = this.getPlayerCategory(categoryID);
-    return Ratings[catText as keyof typeof Ratings];
+    return CategoriesMap[categoryID as Categories].rating;
   }
 
   getPlayerCategoryIcon(skillID: number): string {
@@ -88,7 +87,7 @@ export class PlayersListComponentDirective {
     return url;
   }
 
-  FilterPlayers() {
+  filterPlayers() {
     if(Number(this.catFilterVal) > 0 && Number(this.catFilterVal) < 8) {
         this.categoryFilterValue.set(Number(this.catFilterVal));
     }
@@ -98,16 +97,21 @@ export class PlayersListComponentDirective {
     if(Number(this.sortVal) == 1 || Number(this.sortVal) == 2) {
       this.sortValue.set(Number(this.sortVal));
     }
+    if (this.searchVal != "") {
+      this.searchValue.set(this.searchVal);
+    }
   }
 
-  ResetPlayers() {
+  resetPlayers() {
     this.catFilterVal = 0;
     this.skillFilterVal = "";
     this.sortVal = 0;
+    this.searchVal = "";
 
     this.categoryFilterValue.set(this.catFilterVal);
     this.skillFilterValue.set(this.skillFilterVal);
     this.sortValue.set(this.sortVal);
+    this.searchValue.set(this.searchVal);
   }
 
 }

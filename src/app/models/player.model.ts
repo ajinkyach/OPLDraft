@@ -1,6 +1,6 @@
 export class Player {
 
-    id!: number;
+    playerID!: number;
     name!: string;
     categoryID!: number;
     skillID!: number;

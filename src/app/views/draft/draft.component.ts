@@ -103,7 +103,7 @@ export class DraftComponent {
             pickNumber = pickNumber + 1;
             d.pickNumber = pickNumber;
             d.roundNumber = roundNumber;
-            d.teamId = randomDraw[t].id;
+            d.teamId = randomDraw[t].teamID;
             d.teamName = randomDraw[t].name;
             d.skipped = false;
             this.draft.push(d);
@@ -115,7 +115,7 @@ export class DraftComponent {
             pickNumber = pickNumber + 1;
             d.pickNumber = pickNumber;
             d.roundNumber = roundNumber;
-            d.teamId = randomDraw[t].id;
+            d.teamId = randomDraw[t].teamID;
             d.teamName = randomDraw[t].name;
             d.skipped = false;
             this.draft.push(d);

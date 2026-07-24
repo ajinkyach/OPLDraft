@@ -1,3 +1,5 @@
+@use '../../../variables' as theme;
+
 .header-spacer {
   flex: 1 1 auto;
 }
@@ -31,33 +33,33 @@
     vertical-align: middle;
 }
 
-.AR {
-    background-color: firebrick;
+.ACT {
+    background-color: theme.$ajinkya-theme;
     p {
-        color: white;
+        color: black;
     }
 }
 .AI {
-    background-color: gold;
+    background-color: theme.$akshay-theme;
 
     p {
         color: black;
     }
 }
 .CC {
-    background-color: deeppink;
+    background-color: theme.$chetan-theme;
     p {
         color: white;
     }
 }
 .SS {
-    background-color: orangered;
+    background-color: theme.$saqlain-theme;
     p {
         color: white;
     }
 }
 .VI {
-    background-color: royalblue;
+    background-color: theme.$vrushank-theme;
     p {
         color: white;
     }

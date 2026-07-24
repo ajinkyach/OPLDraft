@@ -25,10 +25,21 @@
     </mat-grid-tile>
 </mat-grid-list>
 
-<mat-grid-list cols="12" [rowHeight]="calcRowHeight()">
+<mat-grid-list cols="15" [rowHeight]="calcRowHeight()">
     <div class="justify-between">
         <p>Squad (Total - {{squad().length}})</p>
-        <mat-checkbox class="example-margin" [checked]="showDetails()" (change)="updateShowDetails($event.checked)">Show more details</mat-checkbox>
+        <div>
+            <mat-form-field appearance="outline" floatLabel="auto">
+                <mat-label>Select tournament</mat-label>
+                <mat-select [(ngModel)]="selectedTournamentID" (selectionChange)="updateSquadDetails($event)">
+                    <mat-option value="1">OPL 1</mat-option>
+                    <mat-option value="2">OPL 2</mat-option>
+                    <mat-option value="3">OPL 3</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-checkbox class="example-margin" [checked]="showDetails()" (change)="updateShowDetails($event.checked)">Show
+                more details</mat-checkbox>
+        </div>
     </div>
     @for (player of squad(); track $index) {
     <mat-grid-tile class="playerGrid" colspan="3">

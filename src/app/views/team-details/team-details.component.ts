@@ -17,7 +17,8 @@ import { Squad } from '../../models/squad.model';
 export class TeamDetailsComponent {
 
   textTheme: string = "teamOne";
-
+  teamID: number = 1;
+  selectedTournamentID: string = "3";
   teamSquad: Signal<TeamSquad> = signal(new TeamSquad());
   squad: Signal<Squad[]> = computed(() => {
     if (this.teamSquad() !== undefined) {
@@ -52,24 +53,8 @@ export class TeamDetailsComponent {
     console.log("Team Details ngOnInit");
     this.route.paramMap.subscribe(params => {
       let id = params.get('id');
-      this.webApiService.getTeamSquad(Number(id), 2);
-      switch (Number(id)) {
-        case 1:
-          this.textTheme = "teamOne";
-          break;
-        case 2:
-          this.textTheme = "teamTwo";
-          break;
-        case 3:
-          this.textTheme = "teamThree";
-          break;
-        case 4:
-          this.textTheme = "teamFour";
-          break;
-        case 5:
-          this.textTheme = "teamFive";
-          break;
-      }
+      this.teamID = Number(id);
+      this.fetchSquad();
     });
   }
 
@@ -105,6 +90,32 @@ export class TeamDetailsComponent {
 
   updateShowDetails(checked: boolean) {
     this.showDetails.set(checked);
+  }
+
+  updateSquadDetails(event: any) {
+    this.selectedTournamentID = event.value;
+    this.fetchSquad();
+  }
+
+  fetchSquad() {
+    this.webApiService.getTeamSquad(Number(this.teamID), Number(this.selectedTournamentID));
+    switch (Number(this.teamID)) {
+      case 1:
+        this.textTheme = "teamOne";
+        break;
+      case 2:
+        this.textTheme = "teamTwo";
+        break;
+      case 3:
+        this.textTheme = "teamThree";
+        break;
+      case 4:
+        this.textTheme = "teamFour";
+        break;
+      case 5:
+        this.textTheme = "teamFive";
+        break;
+    }
   }
 
 }
